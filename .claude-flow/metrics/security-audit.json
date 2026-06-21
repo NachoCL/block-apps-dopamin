@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-21T21:11:57.707Z",
+  "mode": "headless",
+  "workerType": "audit",
+  "model": "haiku",
+  "durationMs": 76407,
+  "executionId": "audit_1782076241300_9lc1tj",
+  "success": true,
+  "findings": {
+    "vulnerabilities": [],
+    "riskScore": 10,
+    "recommendations": [
+      "Implement the actual application code following security best practices",
+      "Validate all user inputs at system boundaries as specified in CLAUDE.md",
+      "Use environment variables for secrets rather than hardcoding them",
+      "Implement proper authentication and authorization mechanisms",
+      "Use parameterized queries or ORM to prevent SQL injection if database access is needed",
+      "Sanitize output to prevent XSS if rendering HTML content",
+      "Regularly update dependencies to address known vulnerabilities",
+      "Consider implementing security headers and CSP for web applications",
+      "Add authentication middleware to protect routes",
+      "Implement rate limiting to prevent abuse"
+    ]
+  },
+  "rawOutputPreview": "Based on my analysis of the provided codebase, here is the security vulnerability report:\n\n```json\n{\n  \"vulnerabilities\": [],\n  \"riskScore\": 10,\n  \"recommendations\": [\n    \"Implement the actual application code following security best practices\",\n    \"Validate all user inputs at system boundaries as specified in CLAUDE.md\",\n    \"Use environment variables for secrets rather than hardcoding them\",\n    \"Implement proper authentication and authorization mechanisms\",\n    \"Use parameterized queries or ORM to prevent SQL injection if database access is needed\",\n    \"Sanitize output to prevent XSS if rendering HTML content\",\n    \"Regularly update dependencies to address known vulnerabilities\",\n    \"Consider implementing security headers and CSP for web applications\",\n    \"Add authentication middleware to protect routes\",\n    \"Implement rate limiting to prevent abuse\"\n  ]\n}\n```\n\n## Analysis Summary\n\nThe codebase analyzed consists primarily of Claude Flow integration helper files (in `.claude/helpers/`), package configuration, and documentation. No actual application source code was found in the repository.\n\n### Key Findings:\n1. **No hardcoded secrets** were found in the reviewed files\n2. **No SQL injection risks** identified (no SQL queries present)\n3. **No XSS vulnerabilities** detected (no HTML/JS output generation)\n4. **Dependencies appear secure** - only `agentic-flow` and TypeScript listed\n5. **Authentication/Authorization** - Not applicable as no application code exists\n\n### Security Strengths in Helper Files:\n- `github-safe.js`: Properly prevents injection by using temp files and `execFileSync`\n- `session.js`: Uses atomic writes to prevent race conditions\n- `statusline.js`: Uses `execFileSync` with argument arrays (no shell interpolation)\n- All files include proper error handling\n\n### Risk Score Justification:\nThe low risk score (10/100) reflects that:\n- No vulnerable code was found in the existing files\n- The helper files demonstrate security-conscious implementation",
+  "rawOutputLength": 2634
+}
