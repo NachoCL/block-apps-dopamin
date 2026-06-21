@@ -7,7 +7,7 @@ yarn.lock
 # Claude Flow runtime data (generated files)
 .claude-flow/
 .swarm/
-.ruvector.db
+ruvector.db
 
 # Logs
 *.log
